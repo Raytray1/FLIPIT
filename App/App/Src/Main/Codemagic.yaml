@@ -1,0 +1,15 @@
+workflows:
+  flip-android:
+    name: FLIP Android APK
+    max_build_duration: 60
+
+    environment:
+      java: 17
+      android: latest
+
+    scripts:
+      - name: Build FLIP
+        script: gradle --no-daemon assembleDebug
+
+    artifacts:
+      - app/build/outputs/apk/debug/*.apk
